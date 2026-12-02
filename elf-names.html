@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elf Name Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, warm, party-ready
+   IDEA: a gift tag pulled from the workshop sorting desk
+   PICTURE: the form, then a big swinging gift tag with the elf name
+   COLOUR and TYPE: pine green field, cranberry tag string, gold accent; Mountains of Christmas + Nunito
+   LAYOUT: one calm column, form then tag then recent list */
+:root{color-scheme:light dark;
+--bg:light-dark(#0f4d3a,#06261c);--panel:light-dark(#fffaf0,#10362a);--ink:light-dark(#1d1d1b,#f4efe2);
+--soft:light-dark(#5b5a55,#b9c7bd);--red:light-dark(#b3192f,#e0485c);--gold:#e8b43a;--line:light-dark(#e6dcc6,#22513f);--on:#fffaf0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.snow{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff8 50%,transparent),radial-gradient(2px 2px at 120px 80px,#fff6 50%,transparent),radial-gradient(3px 3px at 200px 150px,#fff5 50%,transparent),radial-gradient(2px 2px at 300px 40px,#fff7 50%,transparent);background-size:340px 220px;opacity:.7}
+main{position:relative;max-width:640px;margin:0 auto;padding:clamp(24px,5vw,56px) max(4vw,16px) 48px}
+h1{font:700 clamp(36px,8vw,52px)/1.05 "Mountains of Christmas",cursive;color:var(--on);margin:0 0 6px;text-wrap:balance}
+.lede{color:#d8e8de;margin:0 0 24px;max-width:56ch}
+.card{background:var(--panel);border-radius:18px;padding:clamp(18px,4vw,28px);box-shadow:0 12px 30px #0005}
+form{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+label{font-weight:800;font-size:14px;display:grid;gap:6px}
+input{font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:light-dark(#fff,#0b2a20);color:var(--ink);min-height:48px}
+input:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:transparent}
+button{font:800 16px Nunito,sans-serif;min-height:48px;padding:0 20px;border-radius:12px;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{background:var(--red);color:#fff;font-size:18px}
+.go:hover{filter:brightness(1.08)}
+.ghost{background:transparent;color:var(--soft);border:2px solid var(--line);min-height:40px;font-size:14px}
+.seg{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.seg legend{font-weight:800;font-size:14px;margin-bottom:6px;padding:0}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid var(--line);border-radius:12px;font-size:16px;cursor:pointer;background:light-dark(#fff,#0b2a20)}
+.seg input:checked+label{background:var(--bg);color:#fff;border-color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+.err{color:var(--red);font-weight:700;margin:0;min-height:1.2em;font-size:14px}
+.tagwrap{display:flex;justify-content:center;margin:34px 0 10px}
+.tag{position:relative;width:min(100%,460px);background:var(--gold);color:#3a2a06;border-radius:16px 16px 16px 16px;padding:34px 24px 24px;text-align:center;box-shadow:0 14px 26px #0006;transform-origin:50% -40px}
+.tag::before{content:"";position:absolute;top:12px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px #b8871c}
+.tag::after{content:"";position:absolute;top:-40px;left:50%;width:3px;height:54px;margin-left:-1.5px;background:var(--red);z-index:-1}
+.tag.swing{animation:swing 1.1s ease-out}
+@keyframes swing{0%{transform:rotate(-9deg) scale(.92);opacity:0}35%{transform:rotate(6deg);opacity:1}65%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.tag.swing{animation:none}}
+.for{font-size:14px;font-weight:700;margin:0}
+.elf{font:700 clamp(34px,8.5vw,50px)/1.05 "Mountains of Christmas",cursive;margin:6px 0 8px;color:#5a0f1b;text-wrap:balance;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 12px}
+.pill{background:#fff6;border-radius:99px;padding:3px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.how{font-size:14px;margin:0 0 14px;color:#4a3608}
+.copy{background:#5a0f1b;color:#fff}
+.empty{text-align:center;color:#d8e8de;margin:30px 0 10px}
+h2{font:700 28px/1.1 "Mountains of Christmas",cursive;color:var(--on);margin:36px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{background:var(--panel);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+li b{font-weight:800}
+li span{color:var(--soft);font-size:14px}
+.note{color:#bcd3c5;font-size:13px;margin-top:22px}
+details{margin-top:14px;color:#d8e8de;font-size:14px}
+summary{cursor:pointer;font-weight:800;min-height:32px}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main>
+<h1>What's your elf name?</h1>
+<p class="lede">Type your name, pick female or male, and the workshop will assign your official elf name, job and badge number.</p>
+
+<div class="card">
+<form id="f" autocomplete="off">
+<div class="row">
+<label for="fn">First name<input id="fn" name="fn" required placeholder="e.g. Jordan"></label>
+<label for="ln">Last name<input id="ln" name="ln" required placeholder="e.g. Smith"></label>
+</div>
+<fieldset class="seg"><legend>Elf type</legend>
+<input type="radio" name="g" id="gf" value="female"><label for="gf">Female</label>
+<input type="radio" name="g" id="gm" value="male"><label for="gm">Male</label>
+</fieldset>
+<p class="err" id="err" role="alert"></p>
+<button class="go" type="submit">Make me an elf</button>
+</form>
+</div>
+
+<div id="out" aria-live="polite"><p class="empty">Your gift tag will appear here.</p></div>
+
+<h2>Workshop roster <button class="ghost" id="clear" type="button">Clear roster</button></h2>
+<ol id="hist"></ol>
+
+<details>
+<summary>How it works</summary>
+<p>The first letter of your first name picks from 8 elf first names for that letter, from the female or male list you choose (208 each, 416 in all). The last letter of your last name picks from 8 elf surnames for that letter (208 in all). A random badge number from 1 to 999 decides which of those you get. The workshop remembers the last 50 names it handed out and will never repeat one of them, so each party of up to 50 elves gets unique names.</p>
+</details>
+<p class="note">The roster is saved in this browser only, so pass one device around at the party.</p>
+</main>
+
+<script>
+{
+const FN={
+A:["Angel","Aurora","Amber","Ainsley","Aspen","Annabelle","Apricot","Azalea"],
+B:["Bitsy","Bells","Bonbon","Bramble","Belle","Blossom","Bunny","Birdie"],
+C:["Cinnamon","Clover","Cocoa","Candy","Cricket","Clementine","Cupcake","Celeste"],
+D:["Daisy","Dottie","Dewdrop","Dazzle","Delphine","Dolly","Darling","Dinah"],
+E:["Ember","Eloise","Echo","Elfie","Evie","Esme","Edelweiss","Effie"],
+F:["Fern","Fable","Fizzy","Flurry","Frankie","Fifi","Freya","Flora"],
+G:["Ginger","Gloria","Glimmer","Gilly","Goldie","Gracie","Gwen","Gemma"],
+H:["Holly","Hazel","Hattie","Honey","Hush","Harriet","Heidi","Hyacinth"],
+I:["Ivy","Iris","Izzy","Icicle","Ida","Imogen","Isla","Indigo"],
+J:["Juniper","Joy","Jellybean","Juju","Josie","Jinx","Jubilee","Jasmine"],
+K:["Kiki","Kit","Kismet","Kettle","Kitty","Kenzie","Krista","Kalea"],
+L:["Lolly","Lulu","Lark","Lucky","Luna","Lila","Lottie","Linnea"],
+M:["Mistle","Marzipan","Maple","Mittens","Merry","Moxie","Mabel","Molly"],
+N:["Nutmeg","Noel","Nova","Nell","Nina","Nettie","Nola","Nyla"],
+O:["Olive","Opal","Odette","Oona","Ophelia","Orla","Oakley","Ottilie"],
+P:["Peppermint","Pixie","Plum","Poppy","Pudding","Penny","Pearl","Posy"],
+Q:["Queenie","Quince","Quinn","Quilla","Quibble","Quirky","Quinta","Questa"],
+R:["Ribbon","Rosie","Robin","Razzle","Ruby","Rosalind","Rhoda","Remy"],
+S:["Sugarplum","Snowflake","Sparkle","Sprinkles","Sage","Sunny","Sadie","Stella"],
+T:["Tinsel","Twinkle","Trinket","Tansy","Thimble","Tilly","Trixie","Tess"],
+U:["Ula","Una","Ursa","Upsy","Uma","Unity","Undine","Ulla"],
+V:["Velvet","Vanilla","Violet","Vesper","Valentine","Vega","Vida","Viola"],
+W:["Willow","Whisper","Wren","Winnie","Wisp","Wanda","Winter","Willa"],
+X:["Xyla","Xenia","Xanthe","Xiri","Xiomara","Xandra","Xia","Xaria"],
+Y:["Yarrow","Yumi","Yara","Yoyo","Yvette","Yolanda","Yasmin","Yuki"],
+Z:["Zinnia","Zuzu","Zola","Zephyra","Zara","Zoey","Zinnie","Zadie"]};
+const MN={
+A:["Applejack","Acorn","Alder","Archie","Atlas","Augie","Alfie","Ansel"],
+B:["Buddy","Biscuit","Button","Bixby","Barnaby","Benji","Bartleby","Boomer"],
+C:["Chestnut","Comet","Crumble","Cosmo","Cobbler","Casper","Chip","Clyde"],
+D:["Dumpling","Doodle","Dinky","Dash","Dexter","Digby","Duncan","Dusty"],
+E:["Eggnog","Evergreen","Eddy","Emmet","Elbert","Ezra","Edison","Elwood"],
+F:["Fig","Fudge","Flicker","Felix","Finn","Fitz","Ferris","Fergus"],
+G:["Gumdrop","Gizmo","Garland","Goose","Gus","Gideon","Gilbert","Gordy"],
+H:["Hopper","Huckleberry","Hobnob","Hank","Hector","Hamish","Humphrey","Hugo"],
+I:["Iggy","Inky","Ignatius","Ike","Ira","Igor","Ivo","Ingo"],
+J:["Jingle","Jolly","Jasper","Jojo","Jake","Jeb","Julius","Jonah"],
+K:["Kringle","Kipper","Knickknack","Kazoo","Kody","Kasper","Keaton","Kenny"],
+L:["Lumen","Licorice","Lantern","Linden","Leo","Louie","Lyle","Lars"],
+M:["Muffin","Milo","Max","Murphy","Monty","Moose","Mortimer","Marlow"],
+N:["Noodle","Nibbles","Nippy","Nugget","Ned","Nico","Norbert","Nate"],
+O:["Oatmeal","Ollie","Orbit","Ozzie","Otis","Oswald","Otto","Orville"],
+P:["Pip","Pinecone","Popcorn","Percy","Pablo","Porter","Pascal","Peregrine"],
+Q:["Quill","Quincy","Quasar","Quokka","Quentin","Quigley","Quimby","Quade"],
+R:["Rudy","Rumble","Rascal","Rye","Rufus","Rocco","Reggie","Rowan"],
+S:["Sprout","Skipper","Sparky","Samson","Stanley","Simon","Spencer","Scout"],
+T:["Toffee","Tumble","Tiptoe","Teddy","Toby","Theo","Tucker","Thaddeus"],
+U:["Umber","Udo","Ulric","Ukulele","Ulysses","Uriah","Ugo","Upton"],
+V:["Vinny","Vance","Victor","Vito","Vaughn","Virgil","Vern","Vladi"],
+W:["Wiggles","Waffle","Wally","Wilbur","Walter","Wesley","Winston","Wendell"],
+X:["Xander","Xylo","Xavi","Xeno","Xavier","Xerxes","Xenon","Xyler"],
+Y:["Yule","Yodel","Yeti","Yancy","Yuri","Yardley","Yves","Yannick"],
+Z:["Zippy","Ziggy","Zest","Zing","Zephyr","Zeke","Zane","Zeb"]};
+const FIRST={female:FN,male:MN};
+const L={
+A:["Applecrumb","Angelwhisk","Acornstash","Ambertoes","Arcticdance","Antlerbell","Almondfrost","Aurorabright"],
+B:["Bellringer","Berrybottom","Buttonnose","Brightbauble","Biscuitbelly","Bramblebranch","Bootstitch","Bonbonbridge"],
+C:["Candycane","Cocoaspoon","Cinderbell","Chimneysweep","Crinklepaper","Cranberrycheeks","Cozysocks","Cookiecrumb"],
+D:["Dazzletoes","Dewdropper","Drumstick","Doodlebug","Dreidelspin","Driftsnow","Dollopdrop","Dimplechin"],
+E:["Evergreen","Eggnogsip","Elfwhistle","Emberglow","Everjingle","Eiderdown","Earmuffs","Embertwig"],
+F:["Frostbutton","Figgypudding","Fizzlewick","Flurryfoot","Fruitcake","Featherbow","Fireside","Fudgeripple"],
+G:["Gumdrop","Gingersnap","Glitterglove","Garlandtwist","Giftwrap","Glowworm","Gladtidings","Gobblestop"],
+H:["Hollyberry","Hotcocoa","Hearthstone","Hollyhock","Hummingbell","Hazelnut","Hopscotch","Hushabye"],
+I:["Icicletoes","Ivytwine","Iglooson","Inkwell","Icebright","Iceskate","Ironkettle","Ivoryflake"],
+J:["Jinglebells","Jollybottom","Jellyroll","Juniperjump","Jamjar","Jubilee","Jigsaw","Joyspark"],
+K:["Kettlecorn","Kringleberry","Kindlewood","Knitwhistle","Keepsake","Kindlespark","Kitecrumb","Kneesocks"],
+L:["Lollipop","Lanternglow","Licoricewhip","Lumberjingle","Lightstring","Lullaby","Lemondrop","Luckystar"],
+M:["Mistletoe","Marshmallow","Mittenfluff","Merrymaker","Maplesyrup","Moonsleigh","Mincepie","Muffintop"],
+N:["Nutcracker","Noodlenose","Northstar","Nibblesworth","Nightcap","Nutmegger","Nimblefingers","Nougatnook"],
+O:["Ornament","Owlfeather","Orangepeel","Oakenbell","Ovenmitt","Olivebranch","Oddsocks","Oatcake"],
+P:["Peppermint","Pinecone","Plumpudding","Puddlejump","Pompom","Popcornstring","Partridge","Pocketbell"],
+Q:["Quiltpatch","Quickstitch","Quillfeather","Quietsnow","Quincejam","Quirkytoes","Quackenbell","Quartzglow"],
+R:["Ribbonwrap","Reindeerbell","Rumbletum","Razzleberry","Rosycheeks","Rooftopper","Ruffletinsel","Ruddyknees"],
+S:["Sugarplum","Snowglobe","Sparkletoes","Sleighbell","Stockingstuff","Snickerdoodle","Shortbread","Starlight"],
+T:["Tinseltoes","Twinklebottom","Toffeetwist","Treetopper","Thimbleton","Tannenbaum","Teacake","Toboggan"],
+U:["Underbough","Upsydaisy","Umbrellabell","Unwrapper","Ukulelestrum","Uptree","Ursaminor","Ultrajolly"],
+V:["Velvetbow","Vanillabean","Valleysnow","Violetwreath","Vestbutton","Vroomsleigh","Velveteen","Vineberry"],
+W:["Wreathmaker","Wintergreen","Whiskerfrost","Woollysocks","Wafflecone","Wishbone","Windowfrost","Wigglesworth"],
+X:["Xylophone","Xmasberry","Xtrajolly","Xylotinkle","Xmastree","Xmascookie","Xtrasparkle","Xylobell"],
+Y:["Yuletide","Yulelog","Yarnball","Yodelberry","Yummytum","Yetifoot","Yawnsalot","Yellowstar"],
+Z:["Zippergift","Zestypeel","Zigzagwrap","Zingerbell","Zephyrsnow","Zuzuberry","Zanyhat","Zoomsleigh"]};
+const JOBS=["Chief Cookie Taster","Ribbon Curler","Sleigh Mechanic","Reindeer Groomer","Toy Tester","Wrapping Paper Engineer","Snowball Quality Inspector","Naughty List Auditor","Nice List Archivist","Cocoa Barista","Bow Tying Specialist","Chimney Measurer","Tinsel Untangler","Stocking Stitcher","Workshop DJ","Candy Cane Striper","Jingle Bell Tuner","Gift Tag Calligrapher","Elf Shoe Cobbler","Mitten Matchmaker","Snowflake Designer","Ornament Polisher","Sleigh Route Planner","Gingerbread Architect","Head of Holiday Cheer"];
+const KEY="elfRoster.v1",WINDOW=50;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let hist=[];
+try{hist=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){hist=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(hist.slice(-200)))}catch(e){}};
+const AZ="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const letters=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().replace(/[^A-Z]/g,"");
+const rnd=n=>Math.floor(Math.random()*n);
+
+function make(first,last,g){
+  const F=FIRST[g];
+  const a=letters(first),b=letters(last);
+  const fl=a?a[0]:AZ[rnd(26)], ll=b?b[b.length-1]:AZ[rnd(26)];
+  const badge=1+rnd(999);
+  const recent=hist.slice(-WINDOW);
+  const usedNames=new Set(recent.map(h=>h.name));
+  const usedF=new Set(recent.map(h=>h.f)),usedL=new Set(recent.map(h=>h.l)),usedJ=new Set(recent.map(h=>h.job));
+  const fo=badge%8,lo=Math.floor(badge/8)%8;
+  let best=null,bestScore=9;
+  for(let i=0;i<8;i++)for(let j=0;j<8;j++){
+    const f=F[fl][(fo+i)%8],l=L[ll][(lo+j)%8],name=f+" "+l;
+    if(usedNames.has(name))continue;
+    const sc=(usedF.has(f)?1:0)+(usedL.has(l)?1:0);
+    if(sc<bestScore){best={f,l,name};bestScore=sc;if(sc===0)break}
+  }
+  const freeJobs=JOBS.filter(j=>!usedJ.has(j));
+  const pool=freeJobs.length?freeJobs:JOBS;
+  const job=pool[(badge+rnd(pool.length))%pool.length];
+  return {...best,job,badge,fl,ll,g,who:(first.trim()+" "+last.trim()).trim()};
+}
+
+function showTag(r){
+  $("out").innerHTML=`<div class="tagwrap"><div class="tag swing">
+  <p class="for">To: ${esc(r.who)}</p>
+  <p class="elf">${esc(r.name)}</p>
+  <div class="meta"><span class="pill">${esc(r.job)}</span><span class="pill">Badge #${r.badge}</span></div>
+  <p class="how">${esc(r.fl)} picked the first name, ${esc(r.ll)} picked the surname, badge #${r.badge} picked the pair.</p>
+  <button class="copy" id="cp" type="button">Copy elf name</button></div></div>`;
+  $("cp").addEventListener("click",async e=>{
+    try{await navigator.clipboard.writeText(`${r.name}, ${r.job} (Badge #${r.badge})`);e.target.textContent="Copied!"}
+    catch(err){e.target.textContent="Copy not allowed here"}
+  });
+}
+
+function renderHist(){
+  const rows=hist.slice(-WINDOW).reverse();
+  $("hist").innerHTML=rows.length?rows.map(h=>`<li><b>${esc(h.name)}</b><span>${esc(h.who)} · ${esc(h.job)}</span></li>`).join(""):`<li><span>No elves yet. Be the first!</span></li>`;
+}
+
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const fn=$("fn").value,ln=$("ln").value,gs=document.querySelector('input[name=g]:checked');
+  if(!fn.trim()||!ln.trim()){$("err").textContent="Please enter both a first and last name.";return}
+  if(!gs){$("err").textContent="Please pick Female or Male.";return}
+  $("err").textContent="";
+  const r=make(fn,ln,gs.value);
+  hist.push({name:r.name,f:r.f,l:r.l,job:r.job,who:r.who});
+  save();showTag(r);renderHist();
+  $("f").reset();$("fn").focus();
+});
+$("clear").addEventListener("click",()=>{hist=[];save();renderHist();$("out").innerHTML='<p class="empty">Roster cleared. Fresh names await.</p>'});
+renderHist();
+}
+</script>
+</body>
+</html>
